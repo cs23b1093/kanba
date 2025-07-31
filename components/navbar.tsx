@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useTheme } from 'next-themes';
 import { Button } from '@/components/ui/button';
@@ -40,7 +40,13 @@ interface NavbarProps {
 
 export function Navbar({ user, onSignOut, loading = false }: NavbarProps) {
   const { theme, setTheme } = useTheme();
+  const [ mounted, setMounted ] = useState(false);
 
+  useEffect(() => {
+    setMounted(true); // to prevent 
+  }, [])
+
+  if(!mounted) return null;
   return (
     <div className="sticky top-4 z-50 px-4">
       <nav className="max-w-3xl mx-auto rounded-2xl border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
